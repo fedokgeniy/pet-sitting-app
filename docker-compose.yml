@@ -1,0 +1,59 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────
+# Pet-Sitting – монорепо Docker Compose
+#
+# Требования:
+#   git clone https://github.com/fedokgeniy/pet-sitting-sitter-service   services/sitter-service
+#   git clone https://github.com/fedokgeniy/pet-sitting-booking-service  services/booking-service
+#   git clone https://github.com/fedokgeniy/pet-sitting-feedback-service services/feedback-service
+#
+# Запуск:  docker compose up --build
+# Swagger: http://localhost:8001/docs  (sitter)
+#          http://localhost:8002/docs  (booking)
+#          http://localhost:8003/docs  (feedback)
+# ─────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── Sitter Service ──────────────────────────────────────────────
+  sitter-service:
+    build:
+      context: ./services/sitter-service
+      dockerfile: Dockerfile
+    container_name: sitter-service
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    env_file:
+      - .env
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+  # ── Booking Service ─────────────────────────────────────────────
+  booking-service:
+    build:
+      context: ./services/booking-service
+      dockerfile: Dockerfile
+    container_name: booking-service
+    restart: unless-stopped
+    ports:
+      - "8002:8000"
+    env_file:
+      - .env
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+  # ── Feedback Service ────────────────────────────────────────────
+  feedback-service:
+    build:
+      context: ./services/feedback-service
+      dockerfile: Dockerfile
+    container_name: feedback-service
+    restart: unless-stopped
+    ports:
+      - "8003:8000"
+    env_file:
+      - .env
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
